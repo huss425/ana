@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana: seeing from the fourth dimension</title>
+  <meta name="description" content="Look down on a living 2D town, lift someone out of a locked room, then see your own world the way a 4D being would.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ana: seeing from the fourth dimension">
+  <meta property="og:description" content="We look down on a flat town and see inside everyone. What would look at us that way?">
+  <meta name="theme-color" content="#18244a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2320306e'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23ffcf33' stroke-width='4'/></svg>">
+</head>
+<body data-chapter="1" class="waiting">
+  <canvas id="stage" role="img" aria-label="A flat paper town seen from above, lying on a desk"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="tags" aria-hidden="true"></div>
+  <header>
+    <h1>Ana</h1>
+    <nav aria-label="Chapters"><button id="nav1" type="button">Flatland</button><button id="nav2" type="button"><span>The </span>reversal</button><button id="nav3" type="button">Its eyes</button><button id="nav4" type="button"><span>The </span>visit</button><button id="nav5" type="button">Playground</button></nav>
+  </header>
+  <main id="panel" tabindex="-1">
+    <section aria-live="polite">
+      <h2 id="title">Ana</h2>
+      <p id="body">Drawing a town…</p>
+      <p id="note"></p>
+      <div id="actions"></div>
+    </section>
+    <section id="sight" aria-label="What a flat person sees">
+      <div class="cap"><b>What <span id="who">Otto</span> sees</b><span id="hint"></span></div>
+      <canvas id="strip" width="200" height="1"></canvas>
+      <div id="people" role="group" aria-label="People in the town"></div>
+    </section>
+    <section id="look" aria-label="What to look at">
+      <div id="subjects" role="group" aria-label="Subject"><button type="button" data-kind="person">You</button><button type="button" data-kind="house">A house</button><button type="button" data-kind="city">A city</button></div>
+      <div class="cap"><b>Its attention: <span id="layer">Bones</span></b></div>
+      <input id="focus" type="range" min="0" max="5" step="0.02" value="2" aria-label="Its attention, from the outside in">
+      <p class="fine">Our best guess at its view. To it, no layer would look see-through. Each would sit in plain sight, which no flat screen can show.</p>
+    </section>
+    <section id="slice" aria-label="The fourth dimension">
+      <div class="cap"><b id="count">Nothing in the room</b></div>
+      <canvas id="map" aria-hidden="true"></canvas>
+      <input id="dial" type="range" min="0" max="1" step="0.002" value="0" aria-label="Position in the fourth dimension">
+    </section>
+    <section id="play" aria-label="Shapes to play with">
+      <div id="shapes" class="pick" role="group" aria-label="Shape"><button type="button" data-shape="tesseract">Tesseract</button><button type="button" data-shape="24-cell">24-cell</button><button type="button" data-shape="120-cell">120-cell</button></div>
+      <div id="modes" class="pick" role="group" aria-label="How to see it"><button type="button" data-mode="shadow">Its 3D shadow</button><button type="button" data-mode="slice">A slice of it</button></div>
+      <div id="planes">
+        <div role="group" aria-labelledby="ours"><b id="ours">Our turns</b><button type="button" data-plane="XY">XY</button><button type="button" data-plane="XZ">XZ</button><button type="button" data-plane="YZ">YZ</button></div>
+        <div role="group" aria-labelledby="fourth"><b id="fourth">Turns through 4D</b><button type="button" data-plane="XW">XW</button><button type="button" data-plane="YW">YW</button><button type="button" data-plane="ZW">ZW</button></div>
+      </div>
+      <div id="shadowkey"><p id="facts"></p><p class="key"><span>Far</span><i></i><span>Near, along W</span></p></div>
+      <div id="cutter"><p id="cutfacts"></p><input id="cut" type="range" min="-1" max="1" step="0.004" value="0" aria-label="Slide the shape through our space"></div>
+      <p class="fine">Exact maths, not a guess. X, Y and Z are our three directions. W is the one you cannot point to.</p>
+    </section>
+  </main>
+  <div id="sound" role="group" aria-label="Sound">
+    <button id="voice" type="button" aria-pressed="false" aria-label="Voice" title="Voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path class="cut" d="M3 21 21 3"/></svg><span>Voice</span></button>
+    <button id="music" type="button" aria-pressed="false" aria-label="Music" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="cut" d="M3 21 21 3"/></svg><span>Music</span></button>
+  </div>
+  <div id="start" role="dialog" aria-modal="true" aria-labelledby="startname" hidden>
+    <div>
+      <h2 id="startname">Ana</h2>
+      <p>We look down on a flat town and see inside everyone. What would look at us that way?</p>
+      <button id="loud" type="button">Start with sound</button>
+      <button id="quiet" type="button" class="quiet">Start without sound</button>
+    </div>
+  </div>
+  <noscript><p id="off">Ana is drawn live in 3D, so it needs JavaScript. Please turn it on and reload.</p></noscript>
+  <div id="loading">Drawing a town…</div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
